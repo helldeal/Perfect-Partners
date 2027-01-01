@@ -14,7 +14,9 @@ Perfect Partners est une application web privée permettant de gérer à plusieu
 - Se connecter avec un compte Google autorisé.
 - Jouer à Songless, un blind test Spotify avec des extraits de 100 ms à 15 s, depuis ses playlists et ses goûts musicaux (Premium requis).
 
-Une rubrique dédiée aux Lego est également prévue et actuellement en cours de développement.
+La rubrique Lego permet de rechercher des sets officiels (données [Rebrickable](https://rebrickable.com)),
+d'ajouter des MOC à la main, de les classer en wishlist, en stock ou construits,
+et de ranger les modèles construits sur un plan de meubles par glisser-déposer.
 
 ## Technologies
 
@@ -37,7 +39,12 @@ VITE_IGDB_WORKER_URL=https://perfect-partners.mrhelldeal.workers.dev
 VITE_FIREBASE_API_KEY=
 VITE_FIREBASE_DB_URL=
 VITE_SPOTIFY_CLIENT_ID=
+VITE_REBRICKABLE_API_KEY=
 ```
+
+La clé `VITE_REBRICKABLE_API_KEY` se crée gratuitement dans le profil Rebrickable
+(Settings > API). L'ajouter aussi aux secrets GitHub Actions et publier les
+[règles Firebase](./docs/database.rules.json) qui incluent les nœuds `legos` et `legoFurniture`.
 
 La variable `VITE_SPOTIFY_CLIENT_ID` concerne uniquement Songless.
 Les notifications push nécessitent aussi `VITE_FIREBASE_VAPID_KEY` et

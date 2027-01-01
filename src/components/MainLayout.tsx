@@ -10,6 +10,8 @@ import { GameItemModalContent } from "./games/GameItemModalContent";
 import { useEffect, useCallback, useRef } from "react";
 import { Footer } from "./Footer";
 import { SystemUpdateToast } from "./SystemUpdateToast";
+import { LegoModal } from "../api/models/lego";
+import { LegoModalContent } from "./legos/LegoModalContent";
 
 export const MainLayout = ({
   children,
@@ -20,7 +22,7 @@ export const MainLayout = ({
 }) => {
   const isModalOpen = useModalStore((state) => state.isModalOpen);
   const closeModal = useModalStore((state) => state.closeModal);
-  const payload: WatchItemModal | GameItemModal = useModalStore(
+  const payload: WatchItemModal | GameItemModal | LegoModal = useModalStore(
     (state) => state.payload
   );
 
@@ -99,6 +101,9 @@ export const MainLayout = ({
                   )}
                   {payload && "game" in payload && (
                     <GameItemModalContent item={payload} />
+                  )}
+                  {payload && "lego" in payload && (
+                    <LegoModalContent key={payload.lego.id} item={payload} />
                   )}
                 </div>
               </motion.div>

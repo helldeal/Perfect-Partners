@@ -17,10 +17,11 @@ export const Header = ({ navSelected }: { navSelected: string }) => {
   const { unreadNotifications } = useNotifications();
   const searchTerm = useSearchStore((state) => state.query);
   const setSearchTerm = useSearchStore((state) => state.setQuery);
-  const supportsSearch = navSelected === "movies" || navSelected === "games";
+  const supportsSearch = ["movies", "games", "legos"].includes(navSelected);
   const placeholder = navSelected === "movies"
     ? "Rechercher un film ou une série…"
-    : navSelected === "games" ? "Rechercher un jeu…" : "Rechercher…";
+    : navSelected === "games" ? "Rechercher un jeu…"
+    : navSelected === "legos" ? "Rechercher un set Lego…" : "Rechercher…";
 
   const searchField = (
     <div className="relative">
