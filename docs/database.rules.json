@@ -18,6 +18,14 @@
       ".read": "auth != null && root.child('allowedUsers').child(auth.uid).val() === true",
       ".write": "auth != null && root.child('allowedUsers').child(auth.uid).val() === true"
     },
+    "legos": {
+      ".read": "auth != null && root.child('allowedUsers').child(auth.uid).val() === true",
+      ".write": "auth != null && root.child('allowedUsers').child(auth.uid).val() === true"
+    },
+    "legoFurniture": {
+      ".read": "auth != null && root.child('allowedUsers').child(auth.uid).val() === true",
+      ".write": "auth != null && root.child('allowedUsers').child(auth.uid).val() === true"
+    },
     "users": {
       ".read": "auth != null && root.child('allowedUsers').child(auth.uid).val() === true",
       "$uid": {
