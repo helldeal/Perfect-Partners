@@ -1,6 +1,7 @@
 export type PatchNoteCategory =
   | "interface"
   | "games"
+  | "lego"
   | "cinema"
   | "music"
   | "security"
@@ -23,6 +24,34 @@ export type PatchNote = {
 
 // Une entrée par livraison ; l'identifiant reprend le SHA du changement associé.
 export const patchNotes: PatchNote[] = [
+  {
+    id: "0cc0dc7",
+    date: "1er janvier 2027",
+    title: "Les LEGO rejoignent la collection",
+    categories: ["lego", "interface"],
+    changes: [
+      {
+        type: "feature",
+        text: "Recherchez des sets officiels et ajoutez vos MOC à la collection.",
+      },
+      {
+        type: "feature",
+        text: "Classez vos modèles en wishlist, en stock ou construits.",
+      },
+      {
+        type: "feature",
+        text: "Découvrez les images et les détails des modèles, ainsi que des suggestions pour les sets officiels.",
+      },
+      {
+        type: "feature",
+        text: "Organisez vos modèles construits sur un plan de meubles personnalisable.",
+      },
+      {
+        type: "improvement",
+        text: "Déplacez, redimensionnez et superposez librement vos sets.",
+      },
+    ],
+  },
   {
     id: "6244e1d",
     date: "28 octobre 2026",

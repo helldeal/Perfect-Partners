@@ -16,6 +16,10 @@ const categoryStyles: Record<
     label: "Jeux",
     className: "bg-app-accent-soft text-app-accent",
   },
+  lego: {
+    label: "LEGO",
+    className: "bg-app-warning-soft text-app-warning",
+  },
   cinema: {
     label: "Cinéma",
     className: "bg-app-primary-soft text-app-primary",
